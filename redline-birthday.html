@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redline Birthday | Parth</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ff0000, #0a0000 70%);
+    font-family: 'Orbitron', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 40px;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.75);
+    border: 3px solid #ff1a1a;
+    box-shadow: 0 0 40px red;
+}
+
+h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 4.5rem;
+    letter-spacing: 4px;
+    color: #ff1a1a;
+    text-shadow: 0 0 20px red;
+}
+
+p {
+    font-size: 1.2rem;
+    opacity: 0.85;
+}
+
+button {
+    margin-top: 30px;
+    padding: 18px 55px;
+    font-size: 1.8rem;
+    font-family: 'Bebas Neue', cursive;
+    letter-spacing: 3px;
+    color: #ff1a1a;
+    background: transparent;
+    border: 3px solid #ff1a1a;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 25px red;
+    animation: pulse 1.5s infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 15px red; }
+    100% { box-shadow: 0 0 40px red; }
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, red, transparent);
+    transition: 0.6s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    background: red;
+    color: black;
+    transform: scale(1.1);
+}
+
+.surprise {
+    display: none;
+    margin-top: 30px;
+    animation: reveal 1s ease-out forwards;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.surprise h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3.5rem;
+    color: #ff1a1a;
+    text-shadow: 0 0 15px red;
+}
+
+.confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.confetti span {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>REDLINE BIRTHDAY</h1>
+    <p>Ignite the moment. Full throttle ahead.</p>
+
+    <button onclick="ignite()">IGNITE</button>
+
+    <div class="surprise" id="surprise">
+        <h2>Happy Birthday PARTH 🔥</h2>
+        <p>Built for speed. Driven by ambition.</p>
+        <p>🏁 Stay fast. Stay fearless. 🏁</p>
+    </div>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgSound" preload="auto">
+    <source src="birthday-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function ignite() {
+    document.getElementById("surprise").style.display = "block";
+    playSound();
+    launchConfetti();
+}
+
+function playSound() {
+    const sound = document.getElementById("bgSound");
+    sound.volume = 0.8;
+    sound.loop = true;
+    sound.currentTime = 0;
+    sound.play().catch(err => console.log(err));
+}
+
+function launchConfetti() {
+    const confetti = document.getElementById("confetti");
+    confetti.innerHTML = '';
+
+    for (let i = 0; i < 70; i++) {
+        const piece = document.createElement("span");
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.animationDelay = Math.random() * 2 + "s";
+        piece.style.background =
+            ["#ff0000", "#ff3333", "#ffaa00"][Math.floor(Math.random() * 3)];
+        confetti.appendChild(piece);
+    }
+}
+</script>
+
+</body>
+</html>
